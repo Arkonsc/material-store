@@ -1,0 +1,11 @@
+.venv/
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.env
+.env.local
+*.sqlite*
+*.log
+tmp/
+web/tsconfig.tsbuildinfo
