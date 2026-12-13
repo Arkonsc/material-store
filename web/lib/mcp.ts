@@ -34,7 +34,7 @@ export function resultText(result: ToolResult): string {
 export async function callTool(name: string, args: Record<string, unknown>): Promise<ToolResult> {
   return withMcp(async (client) => client.callTool({ name, arguments: args }) as Promise<ToolResult>);
 }
-export async function listPrompts() { return withMcp((client) => client.listPrompts()); }
+export async function listPrompts() { return withMcp((client) => client.experimental_listPrompts()); }
 export async function getPrompt(name: string, args: Record<string, string>) {
-  return withMcp((client) => client.getPrompt({ name, arguments: args }));
+  return withMcp((client) => client.experimental_getPrompt({ name, arguments: args }));
 }
