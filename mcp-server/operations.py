@@ -32,6 +32,9 @@ def create_material(name: str, unit: str, minimum: float):
     minimum_value = amount(minimum, zero=True)
     try:
         with connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            if db.execute("SELECT 1 FROM materials WHERE casefold(name)=casefold(?)", (name,)).fetchone():
+                raise ValueError("Материал с таким названием уже существует.")
             cursor = db.execute("INSERT INTO materials(name, unit, minimum) VALUES (?, ?, ?)",
                                 (name, unit, minimum_value))
             return {"id": cursor.lastrowid, "message": f"Материал «{name}» создан."}

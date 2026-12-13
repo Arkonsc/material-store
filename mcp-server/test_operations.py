@@ -47,6 +47,7 @@ class WarehouseTests(unittest.TestCase):
         quoted = ops.create_material("Цемент'); DROP TABLE materials; --", "кг", 0)
         self.assertEqual(db.material_card(quoted["id"])["unit"], "кг")
         with self.assertRaises(ValueError): ops.create_material("Цемент", "кг", 0)
+        with self.assertRaises(ValueError): ops.create_material("ЦЕМЕНТ", "кг", 0)
 
 
 class ExternalTests(unittest.IsolatedAsyncioTestCase):
