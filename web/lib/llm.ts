@@ -7,7 +7,7 @@ export function chatModel() {
     if (!process.env.LLM_BASE_URL || !process.env.LLM_API_KEY) throw new Error("Не заданы LLM_BASE_URL или LLM_API_KEY.");
     return createOpenAICompatible({ name: "llm", baseURL: process.env.LLM_BASE_URL, apiKey: process.env.LLM_API_KEY }).chatModel(process.env.LLM_MODEL!);
   }
-  return createOllama({ baseURL: `${process.env.LLM_BASE_URL || "http://127.0.0.1:11434"}/api` })(process.env.LLM_MODEL || "qwen3:4b-instruct");
+  return createOllama({ baseURL: process.env.LLM_BASE_URL || "http://127.0.0.1:11434" })(process.env.LLM_MODEL || "qwen3:4b-instruct");
 }
 export async function modelStatus(): Promise<string> {
   try {
