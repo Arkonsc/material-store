@@ -11,6 +11,7 @@ DB_PATH = Path(os.getenv("DB_PATH", str(Path(__file__).with_name("warehouse.sqli
 def connection():
     db = sqlite3.connect(DB_PATH, timeout=10)
     db.row_factory = sqlite3.Row
+    db.create_function("casefold", 1, str.casefold)
     db.execute("PRAGMA foreign_keys = ON")
     try:
         with db:

@@ -53,13 +53,8 @@ def search_materials(query: str = "") -> str:
             SELECT m.id, m.name, m.unit, m.minimum / 1000.0 AS minimum,
                    COALESCE(SUM(b.quantity), 0) / 1000.0 AS total
             FROM materials m LEFT JOIN balances b ON b.material_id=m.id
-            WHERE instr(lower(m.name), lower(?)) > 0 GROUP BY m.id LIMIT 50
+            WHERE instr(casefold(m.name), casefold(?)) > 0 GROUP BY m.id LIMIT 50
         """, (query,)).fetchall()
-    # SQLite lower не приводит кириллицу; casefold-поиск ниже применяется ко всем именам.
-    with db.connection() as conn:
-        names = conn.execute("SELECT id, name FROM materials ORDER BY id LIMIT 1000").fetchall()
-    ids = {r["id"] for r in names if query.casefold() in r["name"].casefold()}
-    rows = [r for r in db.material_rows() if r["id"] in ids][:50]
     if not rows:
         return "Материалы не найдены."
     return "\n".join(f'ID {r["id"]}: {r["name"]}; всего {r["total"]:g} {r["unit"]}; минимум на склад {r["minimum"]:g}.' for r in rows)
