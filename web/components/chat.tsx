@@ -77,7 +77,7 @@ export function Chat({
         {messages.map((message) => (
           <article
             key={message.id}
-            className={`card ${message.role === "user" ? "bg-teal-50!" : ""}`}
+            className={`card ${message.role === "user" ? "bg-amber-50" : ""}`}
           >
             <p className="muted mb-2">
               {message.role === "user" ? "Вы" : "Ассистент"}
@@ -93,7 +93,7 @@ export function Chat({
               return (
                 <div
                   key={index}
-                  className="my-3 rounded-lg border border-slate-300 p-3 space-y-2"
+                  className="my-3 border border-neutral-300 p-3 space-y-2"
                 >
                   <p className="font-semibold break-all">
                     Инструмент: {part.toolName}
@@ -118,7 +118,7 @@ export function Chat({
                           Выполнить
                         </button>
                         <button
-                          className="bg-slate-600!"
+                          className="bg-ink text-white hover:bg-neutral-700"
                           onClick={() =>
                             addToolApprovalResponse({
                               id: part.approval.id,
@@ -189,7 +189,7 @@ export function Chat({
           {prompts.map((p) => (
             <button
               key={p.name}
-              className="bg-slate-600!"
+              className="bg-ink text-white hover:bg-neutral-700"
               disabled={busy || waitingApproval}
               title={p.description}
               onClick={async () => {

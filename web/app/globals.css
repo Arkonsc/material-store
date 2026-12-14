@@ -1,14 +1,32 @@
 @import "tailwindcss";
+@font-face {
+  font-family: Montserrat;
+  src: url("/fonts/montserrat-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url("/fonts/montserrat-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@theme {
+  --color-brand: #ffcc00;
+  --color-ink: #19191b;
+  --font-display: Montserrat, Arial, sans-serif;
+}
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-800;
-    font-family: Arial, sans-serif;
+    @apply bg-white text-ink;
+    font-family: Arial, Helvetica, sans-serif;
   }
   h1 {
-    @apply text-3xl font-bold tracking-tight mb-3;
+    @apply font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-3 wrap-anywhere;
   }
   h2 {
-    @apply text-xl font-bold mb-3;
+    @apply font-display text-lg font-bold mb-3;
   }
   p {
     @apply leading-relaxed;
@@ -16,36 +34,149 @@
   input,
   select,
   textarea {
-    @apply w-full rounded-lg border border-slate-300 bg-white p-3 outline-none focus:ring-2 focus:ring-teal-600;
+    @apply w-full mt-1 border border-neutral-300 bg-white p-3 text-base font-normal focus:outline-2 focus:outline-ink;
   }
   label {
-    @apply block text-sm font-medium;
+    @apply block text-sm font-bold;
   }
   button {
-    @apply cursor-pointer rounded-lg bg-teal-700 px-4 py-2.5 text-white font-medium hover:bg-teal-800 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply cursor-pointer bg-brand px-5 py-3 font-display text-xs font-bold uppercase hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   a {
-    @apply text-teal-800 hover:underline;
+    @apply hover:underline;
+  }
+  :is(a, button):focus-visible {
+    outline: 3px solid #1661b4;
+    outline-offset: 2px;
   }
   th,
   td {
-    @apply p-3 text-left border-b border-slate-200;
+    @apply p-3 text-left border-b border-neutral-200 wrap-normal;
   }
   th {
-    @apply bg-slate-100 text-sm;
+    @apply bg-ink text-white font-display uppercase text-xs;
+  }
+  tbody tr {
+    @apply hover:bg-amber-50;
+  }
+  main:not(:has(> .home)) a:not(.cta) {
+    @apply font-bold underline decoration-brand decoration-2 underline-offset-4 hover:decoration-ink;
   }
 }
 @layer components {
+  .wrap, main:not(:has(> .home)) {
+    width: min(1000px, 100% - 2rem);
+    margin-inline: auto;
+  }
+  main:not(:has(> .home)) {
+    padding-block: 2rem;
+  }
+  .wordmark {
+    @apply flex items-center gap-2 font-display text-lg sm:text-2xl font-extrabold tracking-tight hover:no-underline;
+  }
+  .services {
+    @apply grid grid-cols-3 py-3;
+  }
+  .services a {
+    @apply flex items-center gap-3 justify-center first:justify-start last:justify-end;
+  }
+  .services a + a {
+    @apply border-l border-white/35;
+  }
+  .services strong {
+    @apply block font-display uppercase text-sm tracking-wide;
+  }
+  .services small {
+    @apply block text-xs text-neutral-300;
+  }
+  .hero {
+    @apply flex flex-col items-center justify-center bg-brand text-center;
+    background: var(--color-brand) url("/tools.webp") center / cover no-repeat;
+    min-height: clamp(310px, 32vw, 600px);
+  }
+  .hero p:first-child {
+    @apply font-display;
+    font-size: clamp(1rem, 1.8vw, 2rem);
+  }
+  .hero h1 {
+    @apply uppercase font-extrabold tracking-tight leading-none;
+    font-size: clamp(2rem, 3.9vw, 5rem);
+  }
+  .hero p:last-of-type {
+    @apply max-w-[46%] text-sm font-medium mb-6;
+  }
+  .cta {
+    @apply inline-block py-4 px-8 font-display uppercase text-xs font-bold tracking-wide transition-colors hover:no-underline hover:bg-neutral-700 hover:text-white;
+  }
+  .intro {
+    @apply flex items-center gap-6 bg-brand px-6 py-4 mt-5 mb-10;
+  }
+  .intro h2 {
+    @apply uppercase text-2xl font-black m-0;
+  }
+  .intro p {
+    @apply flex-1 text-sm;
+  }
+  .intro .cta {
+    @apply px-5 py-3;
+  }
+  .section-link {
+    @apply font-display uppercase font-bold leading-tight text-[clamp(0.75rem,1.8vw,1.125rem)] flex flex-col justify-between gap-3;
+  }
+  .section-link span {
+    @apply block aspect-square bg-neutral-100;
+    background-image: url("/sections.webp");
+    background-size: 200% 200%;
+  }
+  .section-link:hover span {
+    @apply outline-2 outline-brand;
+  }
+  @media (max-width: 800px) {
+    .services {
+      @apply py-2;
+    }
+    .services a {
+      @apply flex-col gap-1 text-center first:justify-center last:justify-center;
+    }
+    .services svg {
+      @apply size-6;
+    }
+    .services strong {
+      @apply text-[10px];
+    }
+    .services small {
+      @apply hidden;
+    }
+    .hero {
+      background-size: 150% 100%;
+    }
+    .hero h1 {
+      font-size: min(7.5vw, 2rem);
+      max-width: 70%;
+    }
+    .hero p:first-child {
+      font-size: min(4vw, 1rem);
+    }
+    .hero p:last-of-type {
+      @apply max-w-[66%];
+    }
+    .hero .cta {
+      @apply px-4;
+    }
+    .intro {
+      @apply flex-col gap-2 text-center;
+    }
+  }
   .card {
-    @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm;
+    @apply border border-neutral-200 border-t-4 border-t-brand bg-white p-4 sm:p-5 wrap-anywhere;
   }
   .error {
-    @apply rounded-lg bg-red-50 text-red-800 border border-red-200 p-3;
+    @apply bg-red-50 text-red-800 border-l-4 border-red-700 p-3 wrap-anywhere;
   }
   .success {
-    @apply rounded-lg bg-teal-50 text-teal-900 border border-teal-200 p-3;
+    @apply bg-green-50 text-green-900 border-l-4 border-green-700 p-3;
   }
   .muted {
-    @apply text-slate-500 text-sm;
+    @apply text-neutral-600 text-sm;
   }
 }

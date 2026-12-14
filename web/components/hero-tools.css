@@ -1,0 +1,51 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-tools {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  display: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-tools {
+    display: grid;
+    place-items: center;
+    container-type: size;
+    grid-template: 100% / 100%;
+    overflow: clip;
+  }
+
+  /* Match the photograph's cover sizing, including its mobile crop. */
+  .hero-tools svg {
+    width: max(100%, 300cqh);
+    height: max(100%, 33.333333cqw);
+    max-width: none;
+    overflow: visible;
+  }
+
+  @media (max-width: 800px) {
+    .hero-tools svg {
+      width: 150%;
+      height: 100%;
+    }
+  }
+
+  .hero-tools path {
+    pointer-events: fill;
+  }
+
+  .hero-tools path:last-child {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 210ms ease;
+  }
+
+  .hero-tools g:hover path:last-child {
+    transform: scale(1.04);
+  }
+}

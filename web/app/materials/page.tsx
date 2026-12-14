@@ -20,7 +20,7 @@ export default async function Materials() {
         </div>
         <Link
           href="/materials/new"
-          className="rounded-lg bg-teal-700 text-white px-4 py-3"
+          className="cta bg-brand"
         >
           + Добавить материал
         </Link>

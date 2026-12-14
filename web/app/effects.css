@@ -1,0 +1,39 @@
+@layer components {
+  .snowfall {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    header > .wrap a, .services svg {
+      display: inline-flex;
+      transition: transform 160ms ease-out;
+    }
+    header > .wrap a:is(:hover, :focus-visible),
+    .services a:is(:hover, :focus-visible) svg {
+      transform: scale(1.05);
+    }
+    .snowfall {
+      display: block;
+      position: fixed;
+      inset: 0;
+      overflow: clip;
+      pointer-events: none;
+      user-select: none;
+      color: rgb(255 255 255 / 75%);
+      text-shadow: 0 1px 3px rgb(65 99 128 / 35%);
+    }
+    .snowfall span {
+      position: absolute;
+      top: -2rem;
+      animation: snowfall linear infinite;
+    }
+    @media (max-width: 640px) {
+      .snowfall span:nth-child(n + 9) {
+        display: none;
+      }
+    }
+  }
+  @keyframes snowfall {
+    50% { transform: translate(1.5rem, calc(50vh + 2rem)) rotate(90deg); }
+    100% { transform: translate(0, calc(100vh + 4rem)) rotate(180deg); }
+  }
+}
