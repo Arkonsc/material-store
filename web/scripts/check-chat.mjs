@@ -39,11 +39,14 @@ const pending = chat.messages
   .filter((p) => p.type === "dynamic-tool" && p.state === "approval-requested");
 const beforeDecision = await snapshot();
 if (approval === "approve" || approval === "deny") {
-  for (const part of pending)
+  for (const part of pending) {
+    const testId = Number(process.env.TEST_MATERIAL_ID);
+    const isTestMaterial = testId > 0 && part.input?.material_id === testId;
     await chat.addToolApprovalResponse({
       id: part.approval.id,
-      approved: approval === "approve",
+      approved: approval === "approve" && isTestMaterial,
     });
+  }
   if (pending.length) await chat.sendMessage();
 }
 const evidence = {

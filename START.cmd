@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
-powershell.exe -NoProfile -File "%~dp0START.ps1"
+.venv\Scripts\python.exe launch.py
 pause
