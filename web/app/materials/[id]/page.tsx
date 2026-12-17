@@ -72,14 +72,14 @@ export default async function Card({
             <tbody>
               {card.movements.map((m) => (
                 <tr key={m.id}>
-                  <td className="whitespace-nowrap">{m.created_at}</td>
-                  <td>{kinds[m.kind]}</td>
-                  <td>{m.warehouse_id}</td>
-                  <td>
+                  <td data-label="Время">{m.created_at}</td>
+                  <td data-label="Операция">{kinds[m.kind]}</td>
+                  <td data-label="Склад">{m.warehouse_id}</td>
+                  <td data-label="Изменение">
                     {m.delta > 0 ? "+" : ""}
                     {m.delta}
                   </td>
-                  <td>{m.note}</td>
+                  <td data-label="Основание">{m.note}</td>
                 </tr>
               ))}
             </tbody>

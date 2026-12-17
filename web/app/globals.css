@@ -180,3 +180,19 @@
     @apply text-neutral-600 text-sm;
   }
 }
+
+@media (width < 40rem) {
+  .card table thead {
+    @apply sr-only;
+  }
+  .card table tr {
+    @apply block border-b border-neutral-200 py-2;
+  }
+  .card table td {
+    @apply grid grid-cols-[42%_1fr] gap-2 border-0 px-0 py-1 text-sm wrap-anywhere;
+  }
+  .card table td::before {
+    content: attr(data-label);
+    @apply font-semibold;
+  }
+}

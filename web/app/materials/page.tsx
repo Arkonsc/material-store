@@ -38,16 +38,18 @@ export default async function Materials() {
             <tbody>
               {items.map((m) => (
                 <tr key={m.id}>
-                  <td>
-                    <Link href={`/materials/${m.id}`} className="font-semibold">
-                      {m.name}
-                    </Link>
-                    <div className="muted">ID {m.id}</div>
+                  <td data-label="Материал">
+                    <div>
+                      <Link href={`/materials/${m.id}`} className="font-semibold">
+                        {m.name}
+                      </Link>
+                      <div className="muted">ID {m.id}</div>
+                    </div>
                   </td>
-                  <td className="whitespace-nowrap">
+                  <td data-label="Всего">
                     {m.total} {m.unit}
                   </td>
-                  <td>
+                  <td data-label="Минимум / склад">
                     {m.minimum} {m.unit}
                   </td>
                 </tr>
