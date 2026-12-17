@@ -1,5 +1,3 @@
-"""Проверки инвариантов на временной базе: не затрагивают рабочий склад."""
-import asyncio
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,6 +19,11 @@ class WarehouseTests(unittest.TestCase):
     def tearDown(self):
         self.path_patch.stop()
         self.folder.cleanup()
+
+    def test_initial_balance_is_not_minimum(self):
+        result = ops.create_material("Песок", "т", 1234.567)
+        self.assertIn("Начальный остаток 0 т", result["message"])
+        self.assertIn("Минимум на склад 1234.567 т", result["message"])
 
     def test_transfer_is_atomic_and_preserves_total(self):
         ops.movement("receipt", self.mid, 1, 0.3, "Приход")

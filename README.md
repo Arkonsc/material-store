@@ -44,7 +44,7 @@
 
 ## Запуск на этом компьютере
 
-Зависимости и `qwen3:4b-instruct` уже установлены. Запустите Ollama и откройте
+Зависимости и `qwen2.5:1.5b` уже установлены. Запустите Ollama и откройте
 `START.cmd`, затем перейдите на http://127.0.0.1:3000.
 Скрипт использует локально установленный Node 24, если он найден в `tmp/runtime`.
 Оставьте окно запуска открытым. Для остановки нажмите Ctrl+C.
@@ -70,7 +70,7 @@ py -3.14 -m venv .venv
 Push-Location .\web
 npm ci
 Pop-Location
-ollama pull qwen3:4b-instruct
+ollama pull qwen2.5:1.5b
 .\START.cmd
 ```
 
@@ -108,7 +108,7 @@ python mcp-server/seed_demo.py
 cd web
 npm ci
 cd ..
-ollama pull qwen3:4b-instruct
+ollama pull qwen2.5:1.5b
 python mcp-server/server.py
 ```
 
@@ -125,7 +125,7 @@ python mcp-server/seed_demo.py
 cd web
 npm ci
 cd ..
-ollama pull qwen3:4b-instruct
+ollama pull qwen2.5:1.5b
 python mcp-server/server.py
 ```
 
@@ -155,7 +155,7 @@ npm run dev
 | `MCP_TOKEN` | Обе части | Один случайный секрет, минимум 24 символа |
 | `MCP_URL` | web | `http://127.0.0.1:8000/mcp` |
 | `LLM_PROVIDER` | web | `ollama`, либо `openai-compatible` |
-| `LLM_MODEL` | web | `qwen3:4b-instruct` |
+| `LLM_MODEL` | web | `qwen2.5:1.5b` |
 | `LLM_BASE_URL` | web | Для Ollama `http://127.0.0.1:11434`, без `/api` |
 | `LLM_API_KEY` | web | Пусто для Ollama; ключ при облачном подключении |
 | `EXTERNAL_API_BASE` | Python | `https://mocks.academy.sharapov.biz/er-api` |
@@ -167,10 +167,10 @@ npm run dev
 Значения окружения имеют приоритет над `.env`. После смены настроек перезапустите
 нужную часть приложения. Не создавайте `NEXT_PUBLIC_MCP_TOKEN`.
 
-Выбрана локальная `qwen3:4b-instruct`: модель из задания, умеет вызывать
-инструменты, не требует платного API. Проверка: `ollama show qwen3:4b-instruct`
+Выбрана локальная `qwen2.5:1.5b`: модель из раздела 2.3 занимает около 1 ГБ и умеет вызывать
+инструменты, не требует платного API. Проверка: `ollama show qwen2.5:1.5b`
 должна показать `tools`. Первый ответ медленнее из-за загрузки модели.
-Не меняйте модель на `gemma3`: для задания нужны вызовы инструментов.
+Для этой модели лучше давать по одной команде и сверять аргументы и результат в карточке вызова. Сложные условия она может пропустить.
 Облачный адаптер оставлен по требованию, но здесь проверена только Ollama.
 
 ## Внешний сервис

@@ -1,4 +1,3 @@
-"""Необязательные демонстрационные материалы. Повторный запуск их не меняет."""
 from db import connection, init_db
 from operations import create_material, movement
 

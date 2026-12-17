@@ -1,4 +1,3 @@
-"""Проверка настоящих учебных адресов; отсутствие сети не выдаём за HTTP 503."""
 import asyncio
 import os
 from external import exchange_rate, _cache

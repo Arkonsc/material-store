@@ -14,7 +14,7 @@ export function chatModel() {
   }
   return createOllama({
     baseURL: process.env.LLM_BASE_URL || "http://127.0.0.1:11434",
-  })(process.env.LLM_MODEL || "qwen3:4b-instruct");
+  })(process.env.LLM_MODEL || "qwen2.5:1.5b");
 }
 export async function modelStatus(): Promise<string> {
   try {
@@ -28,7 +28,7 @@ export async function modelStatus(): Promise<string> {
     );
     const data: { models: { name: string }[] } = await response.json();
     return data.models.some(
-      (m) => m.name === (process.env.LLM_MODEL || "qwen3:4b-instruct"),
+      (m) => m.name === (process.env.LLM_MODEL || "qwen2.5:1.5b"),
     )
       ? "Ollama доступна, модель установлена"
       : "Ollama доступна, но модель ещё не загружена";

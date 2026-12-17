@@ -49,7 +49,6 @@ export async function POST(request: Request) {
       maxOutputTokens: 700,
       temperature: 0,
       abortSignal: request.signal,
-      // Сообщения UI не меняем: SDK должен отдать браузеру output-denied.
       prepareStep: ({ messages }) => ({
         messages: messages.map((message) =>
           message.role !== "tool"

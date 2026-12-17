@@ -1,4 +1,3 @@
-// Единый список для панели и чата.
 export const NEEDS_APPROVAL: readonly string[] = [
   "receive_stock",
   "issue_stock",

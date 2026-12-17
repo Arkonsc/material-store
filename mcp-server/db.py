@@ -1,4 +1,3 @@
-"""SQLite: количества храним целыми тысячными долями единицы."""
 import os
 import sqlite3
 from contextlib import contextmanager

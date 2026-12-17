@@ -1,4 +1,3 @@
-"""Проверки и складские операции; одна транзакция на одну операцию."""
 import sqlite3
 from decimal import Decimal, InvalidOperation
 from db import connection, reference
@@ -37,7 +36,11 @@ def create_material(name: str, unit: str, minimum: float):
                 raise ValueError("Материал с таким названием уже существует.")
             cursor = db.execute("INSERT INTO materials(name, unit, minimum) VALUES (?, ?, ?)",
                                 (name, unit, minimum_value))
-            return {"id": cursor.lastrowid, "message": f"Материал «{name}» создан."}
+            return {
+                "id": cursor.lastrowid,
+                "message": f"Материал «{name}» создан. Начальный остаток 0 {unit}. "
+                           f"Минимум на склад {minimum_value / 1000:.12g} {unit}.",
+            }
     except sqlite3.IntegrityError:
         raise ValueError("Материал с таким названием уже существует.") from None
 
@@ -47,7 +50,6 @@ def movement(kind: str, material_id: int, warehouse_id: int, quantity: float,
     value = amount(quantity, zero=kind == "inventory")
     note = text(note, "Основание / объект", 200)
     with connection() as db:
-        # Блокируем запись до чтения остатка: два одновременных отпуска безопасны.
         db.execute("BEGIN IMMEDIATE")
         if not db.execute("SELECT 1 FROM materials WHERE id=?", (material_id,)).fetchone():
             raise ValueError("Материал не найден. Проверьте ID.")

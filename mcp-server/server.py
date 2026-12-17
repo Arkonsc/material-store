@@ -1,4 +1,3 @@
-"""8 инструментов, 3 ресурса и 1 промпт склада."""
 import hmac
 import json
 import logging

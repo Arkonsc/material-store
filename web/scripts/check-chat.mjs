@@ -1,4 +1,3 @@
-// Реальные запросы к /api/chat через тот же клиент Chat, что использует useChat.
 import { Chat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { appendFile, mkdir } from "node:fs/promises";

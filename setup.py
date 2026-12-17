@@ -1,4 +1,3 @@
-"""Создаёт локальные настройки, не перезаписывая существующие."""
 from pathlib import Path
 import secrets
 from dotenv import dotenv_values

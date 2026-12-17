@@ -1,4 +1,3 @@
-"""Приёмка через настоящий HTTP MCP. Создаёт отдельный тестовый материал."""
 import asyncio
 import json
 import os

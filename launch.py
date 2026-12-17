@@ -1,4 +1,3 @@
-"""Локальный запуск. При выходе останавливаем только свои процессы."""
 import socket
 import subprocess
 import sys

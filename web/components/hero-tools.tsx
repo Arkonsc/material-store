@@ -1,6 +1,5 @@
 import "./hero-tools.css";
 
-// Silhouettes in the original photograph's 900 × 300 coordinate system.
 const tools = {
   drill: `M0 83L60 61Q95 43 125 39L148 30L157 32Q184 14 210 28L215 34
     L299 1L307 7L304 19L222 49Q224 64 207 78L170 95L166 100L169 129
