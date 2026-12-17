@@ -1,0 +1,8 @@
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r mcp-server/requirements.txt
+.\.venv\Scripts\python.exe setup.py
+cd web
+npm ci
+cd ..
+ollama pull qwen2.5:1.5b
+.\START.cmd
