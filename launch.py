@@ -18,7 +18,7 @@ def listening(port):
 
 def start(port, command, folder):
     if listening(port):
-        return
+        raise RuntimeError(f"Порт {port} занят. Закройте ранее запущенный сервер и повторите запуск.")
     process = subprocess.Popen(command, cwd=folder)
     children.append(process)
     for _ in range(120):

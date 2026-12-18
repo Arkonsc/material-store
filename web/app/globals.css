@@ -74,6 +74,9 @@
   .wordmark {
     @apply flex items-center gap-2 font-display text-lg sm:text-2xl font-extrabold tracking-tight hover:no-underline;
   }
+  .wordmark > span {
+    @apply text-white;
+  }
   .services {
     @apply grid grid-cols-3 py-3;
   }

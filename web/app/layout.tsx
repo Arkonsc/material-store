@@ -13,7 +13,7 @@ export default function Layout({
   return (
     <html lang="ru">
       <body>
-        <header>
+        <header className="bg-ink text-white">
           <div className="wrap flex items-center justify-between py-2 lg:py-2.5">
             <Link href="/" className="wordmark">
               <svg width="35" height="36" viewBox="0 0 36 36" aria-hidden="true">
@@ -22,12 +22,6 @@ export default function Layout({
                 <path d="M10 28V15h4l4 6 4-6h4v13h-4v-7l-4 6-4-6v7Z" />
               </svg>
               <span>Material <span className="text-[#d99900]">Store</span></span>
-            </Link>
-            <Link href="/materials/new" className="flex items-center gap-2 text-sm font-bold">
-              <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M3 3h18v18H3zM6 12h12m-6-6v12" />
-              </svg>
-              <span><span className="hidden sm:inline">Добавить </span>материал</span>
             </Link>
           </div>
         </header>
