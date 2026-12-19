@@ -18,6 +18,12 @@ function RunChecked($exe,[string[]]$params) {
     & $exe @params
     if ($LASTEXITCODE -ne 0) { throw "$exe завершился с кодом $LASTEXITCODE" }
 }
+function FileSha256($file) {
+    $sha=[Security.Cryptography.SHA256]::Create()
+    $stream=[IO.File]::OpenRead($file)
+    try { return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-','') }
+    finally { $stream.Dispose(); $sha.Dispose() }
+}
 function Download($url,$file) {
     Write-Host "Загрузка $url"
     (New-Object Net.WebClient).DownloadFile($url,$file)
@@ -66,7 +72,7 @@ try {
         $url='https://nodejs.org/dist/v24.24.0'
         Download "$url/$node.zip" "$work\node.zip"
         Download "$url/SHASUMS256.txt" "$work\hashes.txt"
-        $hash=(Get-FileHash -LiteralPath "$work\node.zip").Hash
+        $hash=FileSha256 "$work\node.zip"
         if (!(Select-String -LiteralPath "$work\hashes.txt" -Pattern "^$hash\s+$node\.zip$" -Quiet)) { throw 'Ошибка проверки архива Node.js' }
         [IO.Compression.ZipFile]::ExtractToDirectory("$work\node.zip",$work.FullName)
         Move-Item -LiteralPath "$work\$node" -Destination $base
@@ -82,10 +88,11 @@ try {
     Write-Host 'Запуск склада. Оставьте окно открытым. http://127.0.0.1:3000'
     # Earlier installations still probe Ollama in launch.py.
     $launcher=Join-Path $root 'launch.py'
-    if ((Get-FileHash -LiteralPath $launcher).Hash -eq '3f813ae0bc0438f799c4ad0d3513fc1105d90ebd474eeca931c6df780611e17e') {
-        $archive=[IO.Compression.ZipArchive]::new([IO.MemoryStream]::new([Convert]::FromBase64String(($s -split '###DATA###')[-1])))
-        try { [IO.Compression.ZipFileExtensions]::ExtractToFile($archive.GetEntry('launch.py'),$launcher,$true) }
-        finally { $archive.Dispose() }
+    if ((FileSha256 $launcher) -eq '3f813ae0bc0438f799c4ad0d3513fc1105d90ebd474eeca931c6df780611e17e') {
+        $zip=Join-Path $work 'upgrade.zip'
+        [IO.File]::WriteAllBytes($zip,[Convert]::FromBase64String(($s -split '###DATA###')[-1]))
+        [IO.Compression.ZipFile]::ExtractToDirectory($zip,"$work\upgrade")
+        Copy-Item -LiteralPath "$work\upgrade\launch.py" -Destination $launcher -Force
     }
     RunChecked $venv @('launch.py')
 } catch {
