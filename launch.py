@@ -3,6 +3,7 @@ import subprocess
 import sys
 import time
 import webbrowser
+from urllib.request import urlopen
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
@@ -31,12 +32,17 @@ def start(port, command, folder):
 
 
 if __name__ == "__main__":
-    subprocess.run([sys.executable, root / "setup.py"], check=True)
-    if not listening(11434):
+    if listening(3000) and listening(8000):
         try:
-            subprocess.run(["ollama", "list"], timeout=25)
-        except (OSError, subprocess.TimeoutExpired):
-            print("Запустите Ollama для работы чата.")
+            with urlopen("http://127.0.0.1:3000", timeout=5) as response:
+                if b"<title>Material Store</title>" in response.read(256000):
+                    print("Склад уже открыт на http://127.0.0.1:3000")
+                    if "--no-browser" not in sys.argv:
+                        webbrowser.open("http://127.0.0.1:3000")
+                    sys.exit(0)
+        except OSError:
+            pass
+    subprocess.run([sys.executable, root / "setup.py"], check=True)
     try:
         start(8000, [sys.executable, "server.py"], root / "mcp-server")
         start(3000, [node if node.exists() else "node", "node_modules/next/dist/bin/next",
