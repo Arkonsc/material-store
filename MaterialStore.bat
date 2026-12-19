@@ -1,6 +1,7 @@
 @echo off
-setlocal
+setlocal DisableDelayedExpansion
 title Material Store
+set "STORE_CHECK=%~1"
 chcp 65001 >nul
 set "STORE_BAT=%~f0"
 powershell.exe -NoProfile -Command "$s=[IO.File]::ReadAllText($env:STORE_BAT); & ([scriptblock]::Create(($s -split '###SCRIPT###')[2]))"
@@ -32,16 +33,19 @@ function InstallSigned($url,$name,$publisher,$options) {
 }
 try {
     if ($env:PROCESSOR_ARCHITECTURE -ne 'AMD64' -and $env:PROCESSOR_ARCHITEW6432 -ne 'AMD64') { throw 'Нужна Windows x64 (Intel или AMD).' }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
     $work=New-Item -ItemType Directory -Path (Join-Path $base ([guid]::NewGuid().ToString())) -Force
+    if ($env:STORE_CHECK -eq '--check') { $root="$work\app" }
     Set-Location -LiteralPath $base
     Write-Host "[1/5] Распаковка проекта в $root"
     if (!(Test-Path -LiteralPath $root)) {
         $zip=Join-Path $work 'project.zip'
         [IO.File]::WriteAllBytes($zip,[Convert]::FromBase64String(($s -split '###DATA###')[-1]))
-        Expand-Archive -LiteralPath $zip -DestinationPath "$work\app"
-        Move-Item -LiteralPath "$work\app" -Destination $root
+        [IO.Compression.ZipFile]::ExtractToDirectory($zip,"$work\app")
+        if ($env:STORE_CHECK -ne '--check') { Move-Item -LiteralPath "$work\app" -Destination $root }
     }
     Set-Location -LiteralPath $root
+    if ($env:STORE_CHECK -eq '--check') { Get-Item .\launch.py,.\web\package-lock.json,.\mcp-server\server.py | Out-Null; Set-Location -LiteralPath $base; Write-Host 'CHECK OK'; exit 0 }
     Write-Host '[2/5] Python 3.14'
     $venv="$root\.venv\Scripts\python.exe"
     if (!(Test-Path -LiteralPath $venv)) {
@@ -64,7 +68,7 @@ try {
         Download "$url/SHASUMS256.txt" "$work\hashes.txt"
         $hash=(Get-FileHash -LiteralPath "$work\node.zip").Hash
         if (!(Select-String -LiteralPath "$work\hashes.txt" -Pattern "^$hash\s+$node\.zip$" -Quiet)) { throw 'Ошибка проверки архива Node.js' }
-        Expand-Archive -LiteralPath "$work\node.zip" -DestinationPath $work
+        [IO.Compression.ZipFile]::ExtractToDirectory("$work\node.zip",$work.FullName)
         Move-Item -LiteralPath "$work\$node" -Destination $base
     }
     Write-Host '[4/5] Библиотеки проекта'
